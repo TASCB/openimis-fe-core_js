@@ -79,9 +79,13 @@ class RoleRightsPanel extends FormPanel {
 
   rightTranslationId = (moduleName, permsName) => `${moduleName}.${permsName}`;
 
-  isFilterMatched = (moduleName, permsName) =>
-    this.rightLabel(moduleName, permsName).includes(this.state.filterValue.toLowerCase()) ||
-    this.rightTranslationId(moduleName, permsName).includes(this.state.filterValue.toLowerCase());
+  isFilterMatched = (moduleName, permsName) => {
+    const filter = this.state.filterValue.toLowerCase();
+    return (
+      this.rightLabel(moduleName, permsName).toLowerCase().includes(filter) ||
+      this.rightTranslationId(moduleName, permsName).toLowerCase().includes(filter)
+    );
+  };
 
   rightLabel = (moduleName, permsName) => {
     const translationId = this.rightTranslationId(moduleName, permsName);
