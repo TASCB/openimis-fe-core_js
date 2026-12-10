@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useHistory } from "../helpers/history";
 import { makeStyles } from "@material-ui/styles";
-import { Button, Box, Grid, Paper, LinearProgress, Divider, Link, Typography } from "@material-ui/core";
+import { Button, Box, Grid, Paper, LinearProgress, Divider, Link, Typography, IconButton, InputAdornment } from "@material-ui/core";
 import TextInput from "../components/inputs/TextInput";
 import { useTranslations } from "../helpers/i18n";
 import { useModulesManager } from "../helpers/modules";
@@ -11,6 +11,8 @@ import Contributions from "./../components/generics/Contributions";
 import { baseApiUrl } from "../actions";
 import { DEFAULT, SAML_LOGIN_PATH } from "../constants";
 import ArrowBackIcon from "@material-ui/icons/ArrowBack";
+import VisibilityIcon from "@material-ui/icons/Visibility";
+import VisibilityOffIcon from "@material-ui/icons/VisibilityOff";
 
 const useStyles = makeStyles((theme) => ({
   container: {
@@ -43,6 +45,7 @@ const LoginPage = ({ logo }) => {
   const [serverResponse, setServerResponse] = useState({ loginStatus: "", message: null });
   const auth = useAuthentication();
   const [isAuthenticating, setAuthenticating] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const showMPassProvider = modulesManager.getConf("fe-core", "LoginPage.showMPassProvider", false);
   const linkToUserGuide = modulesManager.getConf("fe-core", "LoginPage.linkToUserGuide", "https://docs.openimis.org/");
   const isWorker = modulesManager.getConf("fe-core", "isWorker", DEFAULT.IS_WORKER);
@@ -179,10 +182,21 @@ const LoginPage = ({ logo }) => {
                       <TextInput
                         required
                         readOnly={isAuthenticating}
-                        type="password"
+                        type={showPassword ? "text" : "password"}
                         label={formatMessage("password.label")}
                         fullWidth
                         onChange={(password) => setCredentials({ ...credentials, password })}
+                        endAdornment={
+                          <InputAdornment position="end">
+                            <IconButton
+                              aria-label={formatMessage(showPassword ? "hidePassword" : "showPassword")}
+                              onClick={() => setShowPassword(!showPassword)}
+                              edge="end"
+                            >
+                              {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+                            </IconButton>
+                          </InputAdornment>
+                        }
                       />
                     </Grid>
                     {serverResponse?.message && (
