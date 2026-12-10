@@ -25,6 +25,7 @@ const useStyles = makeStyles((theme) => ({
     margin: "auto",
     display: "flex",
     justifyContent: "center",
+    "& input::-ms-reveal, & input::-ms-clear": { display: "none" },
   },
   paper: theme.paper.paper,
   logo: {

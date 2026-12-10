@@ -36,6 +36,7 @@ const useStyles = makeStyles((theme) => ({
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
+    "& input::-ms-reveal, & input::-ms-clear": { display: "none" },
   },
   paper: theme.paper.paper,
   logo: {
