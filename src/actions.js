@@ -390,13 +390,20 @@ export function login(credentials) {
             "X-CSRFToken": csrfToken
           }),
         );
-        if (response.payload?.errors?.length > 0) {
-          const errorMessage = response.payload.errors[0].message;
+        // A wrong password comes back as HTTP 401, which puts the body under payload.response
+        const errors = response.payload?.errors ?? response.payload?.response?.errors;
+        if (errors?.length > 0) {
+          const errorMessage = errors[0].message;
           dispatch(authError({ message: errorMessage }));
           return { loginStatus: "CORE_AUTH_ERR", message: errorMessage };
         }
-        
-        const jwtToken = response.payload.data.tokenAuth.token;
+        const tokenAuth = response.payload?.data?.tokenAuth;
+        if (!tokenAuth) {
+          dispatch(authError({ message: "GENERAL" }));
+          return { loginStatus: "CORE_AUTH_ERR", message: "GENERAL" };
+        }
+
+        const jwtToken = tokenAuth.token;
         const csrfResponse = await dispatch(fetchCsrfToken(jwtToken));
         const csrfToken = csrfResponse?.payload?.data?.getCsrfToken?.csrfToken;
         if (csrfToken) {
