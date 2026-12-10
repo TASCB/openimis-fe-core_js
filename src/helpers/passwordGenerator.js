@@ -12,8 +12,6 @@ export const passwordGenerator = (options) => {
   const isUpperCaseRequired = options?.isUpperCaseRequired ?? true;
   const isSpecialSymbolRequired = options?.isSpecialSymbolRequired ?? true;
 
-  let password = "";
-
   const getCategoriesArray = () => {
     const availableCategories = [];
     if (isLowerCaseRequired) availableCategories.push(lowercase);
@@ -24,13 +22,23 @@ export const passwordGenerator = (options) => {
   };
 
   const categoriesArray = getCategoriesArray();
+  const allCharacters = categoriesArray.join("");
 
-  getSafeRandomNumberArray(length, categoriesArray.length).forEach((category) => {
-    password += getRandomOfType(categoriesArray[category]);
-  });
+  const characters = categoriesArray.map((category) => getRandomOfType(category));
+  while (characters.length < length) {
+    characters.push(getRandomOfType(allCharacters));
+  }
 
-  return password;
+  return shuffle(characters).slice(0, Math.max(length, 0)).join("");
 };
+
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const [j] = getSafeRandomNumberArray(1, i + 1);
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
 
 function getSafeRandomNumberArray(length, modulo) {
   // crypto.getRandomValues is coded in a way that is cryptographically secure

@@ -50,11 +50,11 @@ function getCsrfToken() {
   const CSRF_TOKEN_NAME = 'csrftoken';
   const CSRF_NOT_FOUND = null;
 
-  const cookies = document.cookie;
-  const cookieArray = cookies.split('; ');
-  
-  const csrfCookie = cookieArray.find(cookie => cookie.startsWith(CSRF_TOKEN_NAME));
-  return csrfCookie?.split('=')[1] ?? CSRF_NOT_FOUND;
+  const prefix = `${CSRF_TOKEN_NAME}=`;
+  const cookieArray = document.cookie.split('; ');
+
+  const csrfCookie = cookieArray.find(cookie => cookie.startsWith(prefix));
+  return csrfCookie ? csrfCookie.slice(prefix.length) : CSRF_NOT_FOUND;
 }
 
 export function apiHeaders() {
