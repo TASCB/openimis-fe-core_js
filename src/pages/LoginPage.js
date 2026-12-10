@@ -1,7 +1,18 @@
 import React, { useState, useEffect } from "react";
 import { useHistory } from "../helpers/history";
 import { makeStyles } from "@material-ui/styles";
-import { Button, Box, Grid, Paper, LinearProgress, Divider, Link, Typography, IconButton, InputAdornment } from "@material-ui/core";
+import {
+  Button,
+  Box,
+  Grid,
+  Paper,
+  LinearProgress,
+  Divider,
+  Link,
+  Typography,
+  IconButton,
+  InputAdornment,
+} from "@material-ui/core";
 import TextInput from "../components/inputs/TextInput";
 import { useTranslations } from "../helpers/i18n";
 import { useModulesManager } from "../helpers/modules";
@@ -64,6 +75,7 @@ const LoginPage = ({ logo }) => {
 
   const onSubmit = async (e) => {
     e.preventDefault();
+    setShowPassword(false);
     setAuthenticating(true);
   
     try {
@@ -185,17 +197,22 @@ const LoginPage = ({ logo }) => {
                         type={showPassword ? "text" : "password"}
                         label={formatMessage("password.label")}
                         fullWidth
-                        onChange={(password) => setCredentials({ ...credentials, password })}
+                        onChange={(password) => {
+                          setCredentials({ ...credentials, password });
+                          if (!password) setShowPassword(false);
+                        }}
                         endAdornment={
-                          <InputAdornment position="end">
-                            <IconButton
-                              aria-label={formatMessage(showPassword ? "hidePassword" : "showPassword")}
-                              onClick={() => setShowPassword(!showPassword)}
-                              edge="end"
-                            >
-                              {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
-                            </IconButton>
-                          </InputAdornment>
+                          credentials.password ? (
+                            <InputAdornment position="end">
+                              <IconButton
+                                aria-label={formatMessage(showPassword ? "hidePassword" : "showPassword")}
+                                onClick={() => setShowPassword(!showPassword)}
+                                edge="end"
+                              >
+                                {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+                              </IconButton>
+                            </InputAdornment>
+                          ) : null
                         }
                       />
                     </Grid>
